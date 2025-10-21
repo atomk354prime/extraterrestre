@@ -1,0 +1,49 @@
+// esteban peña 
+float angulo = 0;       // ángulo de rotación general
+float velocidad = 0.03; // velocidad de rotación
+float radio = 90;       // distancia de los cuadrados al círculo (más cerca)
+
+float posX, posY;       // posición del círculo
+float t = 0;            // tiempo para mover el círculo
+
+void setup() {
+  size(800, 600);
+  rectMode(CENTER);
+  noStroke();
+}
+
+void draw() {
+  background(25);
+  
+  // Mover el círculo por la pantalla con una trayectoria suave
+  posX = width/2 + cos(t * 0.7) * 200;
+  posY = height/2 + sin(t * 0.5) * 150;
+  t += 0.01;
+  
+  // Calcular rotación base en función de la posición del círculo
+  float rotacionBase = atan2(sin(t * 0.5) * 150, cos(t * 0.7) * 200);
+  
+  // Trasladar al centro del círculo
+  translate(posX, posY);
+  
+  // Dibujar círculo central
+  fill(100, 200, 255);
+  ellipse(0, 0, 100, 100);
+  
+  // Dibujar los cuadrados orbitando alrededor del círculo
+  fill(255, 100, 150);
+  for (int i = 0; i < 4; i++) {
+    float a = rotacionBase + TWO_PI / 4 * i + angulo;
+    float x = cos(a) * radio;
+    float y = sin(a) * radio;
+    
+    pushMatrix();
+    translate(x, y);
+    rotate(a); // los cuadrados rotan en base al ángulo del círculo
+    rect(0, 0, 70, 70);
+    popMatrix();
+  }
+  
+  // Incrementar el ángulo general de rotación
+  angulo += velocidad;
+}
